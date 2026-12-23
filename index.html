@@ -6,22 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F1F0EB">
 
-  <title>Savours | Choir Music Streaming</title>
+  <title>Savours | Discover the Sound of Worship</title>
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+
   <div class="app">
 
+    <!-- NAVIGATION -->
     <header>
-      <div class="logo">SAVOURS.</div>
+      <div class="logo">SAVOURS<span>.</span></div>
 
       <nav>
-        <a href="#">Home</a>
-        <a href="#">Explore</a>
-        <a href="#">My Library</a>
-        <a href="#">Subscribe</a>
+        <a href="#" class="active">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#recent">Recently Added</a>
+        <a href="#library">My Library</a>
       </nav>
 
       <button id="theme-toggle" type="button">
@@ -30,48 +32,121 @@
     </header>
 
     <main>
-      <section class="hero">
-        <h1>Experience the sound of worship.</h1>
 
+      <!-- WELCOME -->
+      <section class="welcome">
+        <p class="eyebrow">WELCOME TO SAVOURS</p>
+        <h1>Music that moves<br>the soul.</h1>
         <p>
-          Discover inspiring choir recordings, beautiful harmonies
-          and music that lifts the soul.
+          Discover beautiful choir recordings,
+          inspiring harmonies and unforgettable worship.
         </p>
-
-        <button type="button">Explore Music</button>
       </section>
 
-      <section>
-        <h2 class="section-title">Discover Music</h2>
+      <!-- FEATURED MUSIC -->
+      <section class="featured">
+
+        <div class="featured-content">
+          <p class="eyebrow">FEATURED COLLECTION</p>
+          <h2>Beyond the Ordinary</h2>
+          <p>
+            Experience extraordinary sounds,
+            powerful voices and music that inspires.
+          </p>
+          <button type="button">Explore Collection</button>
+        </div>
+
+        <div class="featured-art">
+          <span>♫</span>
+        </div>
+
+      </section>
+
+      <!-- CATEGORIES -->
+      <section id="explore" class="music-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FIND YOUR SOUND</p>
+            <h2>Explore Music</h2>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <div class="category-card">
+            <span>♫</span>
+            <h3>Worship</h3>
+          </div>
+
+          <div class="category-card">
+            <span>♬</span>
+            <h3>Praise</h3>
+          </div>
+
+          <div class="category-card">
+            <span>♪</span>
+            <h3>Classical</h3>
+          </div>
+
+          <div class="category-card">
+            <span>♩</span>
+            <h3>Contemporary</h3>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RECENTLY ADDED -->
+      <section id="recent" class="music-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FRESH SOUNDS</p>
+            <h2>Recently Added</h2>
+          </div>
+
+          <a href="#recent">View all</a>
+        </div>
 
         <div class="music-grid">
 
           <div class="music-card">
-            <div class="music-art">♫</div>
+            <div class="music-art art-one">♫</div>
             <h3>Worship Collection</h3>
-            <p>Choir Collection</p>
+            <p>Choir Recording</p>
           </div>
 
           <div class="music-card">
-            <div class="music-art">♪</div>
+            <div class="music-art art-two">♪</div>
             <h3>Sounds of Praise</h3>
-            <p>Choir Collection</p>
+            <p>Choir Recording</p>
           </div>
 
           <div class="music-card">
-            <div class="music-art">♬</div>
+            <div class="music-art art-three">♬</div>
             <h3>Heavenly Melodies</h3>
-            <p>Choir Collection</p>
+            <p>Choir Recording</p>
           </div>
 
           <div class="music-card">
-            <div class="music-art">♫</div>
+            <div class="music-art art-four">♫</div>
             <h3>Moments of Worship</h3>
-            <p>Choir Collection</p>
+            <p>Choir Recording</p>
           </div>
 
         </div>
+
       </section>
+
+      <!-- LIBRARY -->
+      <section id="library" class="library-section">
+        <h2>Your music journey starts here.</h2>
+        <p>
+          Build your personal collection of
+          beautiful choir recordings.
+        </p>
+      </section>
+
     </main>
 
     <footer>
@@ -80,6 +155,28 @@
 
   </div>
 
+  <!-- MINI PLAYER PREVIEW -->
+  <div class="mini-player">
+    <div class="player-info">
+      <div class="player-art">♫</div>
+      <div>
+        <h4>Nothing playing</h4>
+        <p>Choose a recording to begin</p>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <button type="button" aria-label="Previous">|◀</button>
+      <button type="button" aria-label="Play">▶</button>
+      <button type="button" aria-label="Next">▶|</button>
+    </div>
+
+    <div class="player-quality">
+      HIGH QUALITY · 256 KBPS
+    </div>
+  </div>
+
   <script src="js/theme.js"></script>
+
 </body>
 </html>
