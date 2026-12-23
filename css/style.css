@@ -8,16 +8,138 @@
 body {
   font-family: Arial, sans-serif;
   background: #101010;
-  color: #ffffff;
+  color: #fff;
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 32px;
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0 30px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #d6ad60;
+  letter-spacing: 1px;
+}
+
+header nav {
+  display: flex;
+  gap: 22px;
+}
+
+header nav a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+header nav a:first-child {
   color: #d6ad60;
 }
 
-p {
-  color: #bdbdbd;
-  margin-top: 10px;
+.hero {
+  background: linear-gradient(120deg, #292016, #151515 70%);
+  border: 1px solid #403222;
+  border-radius: 18px;
+  padding: 55px 35px;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 52px);
+  max-width: 600px;
+  line-height: 1.15;
+}
+
+.hero p {
+  color: #bbb;
+  margin: 16px 0 25px;
+  line-height: 1.6;
+}
+
+.hero button {
+  background: #d6ad60;
+  color: #151515;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.section-title {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.music-card {
+  background: #1b1b1b;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.music-art {
+  height: 150px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4a3822, #171717);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  margin-bottom: 14px;
+}
+
+.music-card h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.music-card p {
+  color: #999;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 45px 10px 20px;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 16px;
+  }
+
+  header {
+    align-items: flex-start;
+    gap: 18px;
+    flex-direction: column;
+  }
+
+  header nav {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: 35px 22px;
+  }
 }
