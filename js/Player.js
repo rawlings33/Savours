@@ -1,5 +1,9 @@
 
-const audio = document.getElementById("audio-element");
+const chooseRecording = document.getElementById("choose-recording");
+
+chooseRecording.addEventListener("click", function () {
+    upload.click();
+});
 const upload = document.getElementById("audio-upload");
 const playButton = document.getElementById("play-button");
 const progressBar = document.getElementById("progress-bar");
