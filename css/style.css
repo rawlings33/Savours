@@ -499,3 +499,120 @@ footer {
     gap: 13px;
   }
 }
+
+/* SAVOURS MUSIC CATALOGUE */
+
+.music-catalogue {
+    padding: 60px 0;
+}
+
+.music-catalogue .section-heading {
+    margin-bottom: 28px;
+}
+
+.music-catalogue .section-heading > p {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.music-catalogue .section-heading h2 {
+    color: var(--text);
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.music-catalogue .section-heading span {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.catalogue-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.catalogue-empty,
+.catalogue-song {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.catalogue-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text);
+}
+
+.catalogue-empty .catalogue-icon {
+    font-size: 38px;
+    color: var(--secondary);
+}
+
+.catalogue-empty p {
+    color: var(--muted);
+}
+
+.catalogue-song {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.catalogue-song:active {
+    transform: scale(0.97);
+}
+
+.catalogue-song .catalogue-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.catalogue-song-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.catalogue-song-details strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.catalogue-song-details small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.catalogue-play {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+@media (max-width: 600px) {
+    .catalogue-list {
+        grid-template-columns: 1fr;
+    }
+
+    .music-catalogue .section-heading h2 {
+        font-size: 25px;
+    }
+}
