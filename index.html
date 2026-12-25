@@ -192,23 +192,19 @@
     </div>
 
     <div class="player-controls">
-        <button id="play-button" aria-label="Play">
-            ▶
-        </button>
 
-        <div class="progress-container">
-            <span id="current-time">0:00</span>
+    <div class="playback-buttons">
+        <button id="previous-button" aria-label="Previous song">⏮</button>
+        <button id="play-button" aria-label="Play">▶</button>
+        <button id="next-button" aria-label="Next song">⏭</button>
+    </div>
 
-            <input
-                type="range"
-                id="progress-bar"
-                value="0"
-                min="0"
-                max="100"
-            >
+    <div class="progress-container">
+        <span id="current-time">0:00</span>
+        <input type="range" id="progress-bar" value="0" min="0" max="100">
+        <span id="duration">0:00</span>
+    </div>
 
-            <span id="duration">0:00</span>
-        </div>
     </div>
 
     <div class="player-extra">
