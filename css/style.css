@@ -616,3 +616,34 @@ footer {
         font-size: 25px;
     }
 }
+/* PLAYBACK NAVIGATION BUTTONS */
+
+.playback-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 12px;
+}
+
+.playback-buttons button {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.playback-buttons #play-button {
+    background: var(--olive);
+    color: white;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.playback-buttons button:active {
+    transform: scale(0.9);
+}
