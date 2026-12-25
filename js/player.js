@@ -1,3 +1,4 @@
+
 const audio = document.getElementById("audio-element");
 const upload = document.getElementById("audio-upload");
 const playButton = document.getElementById("play-button");
@@ -8,6 +9,7 @@ const trackTitle = document.getElementById("track-title");
 const trackArtist = document.getElementById("track-artist");
 const currentTimeDisplay = document.getElementById("current-time");
 const durationDisplay = document.getElementById("duration");
+const catalogue = document.getElementById("catalogue-list");
 
 let audioURL = null;
 
@@ -20,42 +22,75 @@ function formatTime(seconds) {
     return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
 }
 
-// Select an audio recording
-upload.addEventListener("change", function () {
-    const file = this.files[0];
-
-    if (!file) return;
-
+// Add a recording to the catalogue
+function addSongToCatalogue(file) {
     if (audioURL) {
         URL.revokeObjectURL(audioURL);
     }
 
     audioURL = URL.createObjectURL(file);
-    audio.src = audioURL;
 
-    trackTitle.textContent = file.name.replace(/\.[^/.]+$/, "");
-    trackArtist.textContent = "Local test recording";
+    const songName = file.name.replace(/\.[^/.]+$/, "");
 
-    audio.load();
+    catalogue.innerHTML = "";
 
-    audio.addEventListener("loadedmetadata", function () {
-        durationDisplay.textContent = formatTime(audio.duration);
-        progressBar.value = 0;
-    }, { once: true });
+    const songCard = document.createElement("button");
+    songCard.type = "button";
+    songCard.className = "catalogue-song";
 
-    audio.play()
-        .then(() => {
-            playButton.textContent = "Ⅱ";
-        })
-        .catch(() => {
-            playButton.textContent = "▶";
+    const artwork = document.createElement("span");
+    artwork.className = "catalogue-icon";
+    artwork.textContent = "♫";
+
+    const details = document.createElement("span");
+    details.className = "catalogue-song-details";
+
+    const title = document.createElement("strong");
+    title.textContent = songName;
+
+    const artist = document.createElement("small");
+    artist.textContent = "Local test recording";
+
+    details.append(title, artist);
+
+    const playIcon = document.createElement("span");
+    playIcon.className = "catalogue-play";
+    playIcon.textContent = "▶";
+
+    songCard.append(artwork, details, playIcon);
+    catalogue.appendChild(songCard);
+
+    songCard.addEventListener("click", function () {
+        audio.src = audioURL;
+        audio.load();
+
+        trackTitle.textContent = songName;
+        trackArtist.textContent = "Local test recording";
+
+        audio.play().catch(error => {
+            console.error("Playback error:", error);
         });
+    });
+}
+
+// Select a recording
+upload.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("audio/")) {
+        alert("Please select an audio recording.");
+        return;
+    }
+
+    addSongToCatalogue(file);
 });
 
 // Play and pause
 playButton.addEventListener("click", function () {
     if (!audio.src) {
-        alert("Please choose a recording first.");
+        alert("Please select a song from the catalogue first.");
         return;
     }
 
@@ -74,6 +109,11 @@ audio.addEventListener("pause", function () {
     playButton.textContent = "▶";
 });
 
+// Load song duration
+audio.addEventListener("loadedmetadata", function () {
+    durationDisplay.textContent = formatTime(audio.duration);
+});
+
 // Update progress
 audio.addEventListener("timeupdate", function () {
     if (!audio.duration) return;
@@ -84,6 +124,7 @@ audio.addEventListener("timeupdate", function () {
     currentTimeDisplay.textContent = formatTime(audio.currentTime);
 });
 
+// Seek through recording
 progressBar.addEventListener("input", function () {
     if (!audio.duration) return;
 
@@ -91,15 +132,14 @@ progressBar.addEventListener("input", function () {
         (Number(this.value) / 100) * audio.duration;
 });
 
-// Volume
+// Volume control
 volumeControl.addEventListener("input", function () {
     audio.volume = Number(this.value);
 });
 
-// Song completed
+// Reset when song ends
 audio.addEventListener("ended", function () {
     playButton.textContent = "▶";
     progressBar.value = 0;
     currentTimeDisplay.textContent = "0:00";
-    audio.currentTime = 0;
-}); 
+});
