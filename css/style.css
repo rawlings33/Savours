@@ -647,3 +647,18 @@ footer {
 .playback-buttons button:active {
     transform: scale(0.9);
 }
+/* ACTIVE SONG INDICATOR */
+
+.catalogue-song.active-song {
+    border: 2px solid var(--secondary);
+    background: var(--accent);
+}
+
+.catalogue-song.active-song .catalogue-song-details strong {
+    color: var(--primary);
+}
+
+.catalogue-song.active-song .catalogue-play {
+    color: var(--primary);
+    font-weight: bold;
+}
