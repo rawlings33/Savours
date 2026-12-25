@@ -189,15 +189,16 @@
     </div>
 
     <div class="player-extra">
-        <label for="audio-upload" class="upload-button">
-            Choose recording
-        </label>
+        <button type="button" id="choose-recording" class="upload-button">
+    Choose recording
+</button>
 
-        <input
-            type="file"
-            id="audio-upload"
-            accept="audio/*"
-            hidden
+<input
+    type="file"
+    id="audio-upload"
+    accept="audio/*"
+    style="display:none;"
+>
         >
 
         <label for="volume-control">Volume</label>
