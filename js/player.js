@@ -33,7 +33,9 @@ function displayCatalogue() {
     songs.forEach((song, index) => {
         const songCard = document.createElement("button");
         songCard.type = "button";
-        songCard.className = "catalogue-song";
+        songCard.className = index === currentSongIndex
+    ? "catalogue-song active-song"
+    : "catalogue-song";
 
         const artwork = document.createElement("span");
         artwork.className = "catalogue-icon";
