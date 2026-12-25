@@ -156,25 +156,65 @@
   </div>
 
   <!-- MINI PLAYER PREVIEW -->
-  <div class="mini-player">
+  <!-- SAVOURS MUSIC PLAYER -->
+<section class="mini-player" id="music-player">
+
     <div class="player-info">
-      <div class="player-art">♫</div>
-      <div>
-        <h4>Nothing playing</h4>
-        <p>Choose a recording to begin</p>
-      </div>
+        <div class="player-artwork">♫</div>
+
+        <div class="player-track">
+            <h4 id="track-title">No song selected</h4>
+            <p id="track-artist">Choose a recording to begin</p>
+        </div>
     </div>
 
     <div class="player-controls">
-      <button type="button" aria-label="Previous">|◀</button>
-      <button type="button" aria-label="Play">▶</button>
-      <button type="button" aria-label="Next">▶|</button>
+        <button id="play-button" aria-label="Play">
+            ▶
+        </button>
+
+        <div class="progress-container">
+            <span id="current-time">0:00</span>
+
+            <input
+                type="range"
+                id="progress-bar"
+                value="0"
+                min="0"
+                max="100"
+            >
+
+            <span id="duration">0:00</span>
+        </div>
     </div>
 
-    <div class="player-quality">
-      HIGH QUALITY · 256 KBPS
+    <div class="player-extra">
+        <label for="audio-upload" class="upload-button">
+            Choose recording
+        </label>
+
+        <input
+            type="file"
+            id="audio-upload"
+            accept="audio/*"
+            hidden
+        >
+
+        <label for="volume-control">Volume</label>
+
+        <input
+            type="range"
+            id="volume-control"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1"
+        >
     </div>
-  </div>
+
+    <audio id="audio-element"></audio>
+
+</section>
 
   <script src="js/theme.js"></script>
 
