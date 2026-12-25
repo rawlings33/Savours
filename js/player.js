@@ -102,5 +102,4 @@ audio.addEventListener("ended", function () {
     progressBar.value = 0;
     currentTimeDisplay.textContent = "0:00";
     audio.currentTime = 0;
-});
-alert("Savours player is connected!"); 
+}); 
