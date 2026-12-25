@@ -103,3 +103,4 @@ audio.addEventListener("ended", function () {
     currentTimeDisplay.textContent = "0:00";
     audio.currentTime = 0;
 });
+alert("Savours player is connected!"); 
