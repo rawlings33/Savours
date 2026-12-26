@@ -662,3 +662,24 @@ footer {
     color: var(--primary);
     font-weight: bold;
 }
+/* NOW PLAYING ARTWORK */
+
+.player-artwork {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#player-artwork-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+#player-artwork-placeholder {
+    font-size: 30px;
+    color: var(--primary);
+}
