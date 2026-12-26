@@ -77,6 +77,14 @@ function playSong(index) {
 
     trackTitle.textContent = songs[index].name;
     trackArtist.textContent = "Local test recording";
+    if (songs[index].artwork) {
+    artworkImage.src = songs[index].artwork;
+    artworkImage.style.display = "block";
+    artworkPlaceholder.style.display = "none";
+} else {
+    artworkImage.style.display = "none";
+    artworkPlaceholder.style.display = "block";
+    }
 
     progressBar.value = 0;
     currentTimeDisplay.textContent = "0:00";
