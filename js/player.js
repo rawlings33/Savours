@@ -73,7 +73,10 @@ function playSong(index) {
     currentSongIndex = index;
 
     audio.src = songs[index].url;
-    audio.load();
+
+audio.play().catch(error => {
+    console.error("Playback error:", error);
+});
 
     trackTitle.textContent = songs[index].name;
     trackArtist.textContent = "Local test recording";
