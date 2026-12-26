@@ -683,3 +683,136 @@ footer {
     font-size: 30px;
     color: var(--primary);
 }
+
+/* FULL SCREEN NOW PLAYING */
+
+.now-playing-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--background);
+    color: var(--text);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.now-playing-screen[hidden] {
+    display: none;
+}
+
+.now-playing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+
+.now-playing-header button {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.now-playing-header span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--secondary);
+}
+
+.now-playing-content {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+.now-playing-artwork {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.now-playing-artwork span {
+    font-size: 100px;
+    color: var(--primary);
+}
+
+.now-playing-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.now-playing-details h2 {
+    font-size: 23px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.now-playing-details p {
+    color: var(--muted);
+    margin: 0;
+}
+
+#full-favourite-button {
+    background: transparent;
+    border: none;
+    color: var(--secondary);
+    font-size: 30px;
+}
+
+.now-playing-progress input {
+    width: 100%;
+    accent-color: var(--secondary);
+}
+
+.now-playing-times {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.now-playing-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 35px 0;
+}
+
+.now-playing-controls button {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.now-playing-controls #full-play-button {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: var(--olive);
+    color: white;
+    font-size: 25px;
+}
+
+@media (max-height: 650px) {
+    .now-playing-artwork {
+        max-width: 260px;
+        margin: 15px auto;
+    }
+}
