@@ -194,3 +194,103 @@ audio.addEventListener("ended", function () {
         playSong(nextIndex);
     }
 });
+
+// FULL SCREEN NOW PLAYING CONNECTION
+
+const nowPlayingScreen = document.getElementById("now-playing-screen");
+const closeNowPlaying = document.getElementById("close-now-playing");
+
+const fullTrackTitle = document.getElementById("full-track-title");
+const fullTrackArtist = document.getElementById("full-track-artist");
+
+const fullPlayButton = document.getElementById("full-play-button");
+const fullPreviousButton = document.getElementById("full-previous-button");
+const fullNextButton = document.getElementById("full-next-button");
+
+const fullProgressBar = document.getElementById("full-progress-bar");
+const fullCurrentTime = document.getElementById("full-current-time");
+const fullDuration = document.getElementById("full-duration");
+
+const fullFavouriteButton = document.getElementById("full-favourite-button");
+
+// Open the full player by tapping the mini-player artwork or song details
+const miniArtwork = document.querySelector(".player-artwork");
+const miniTrack = document.querySelector(".player-track");
+
+function openNowPlaying() {
+    if (currentSongIndex === -1) return;
+
+    nowPlayingScreen.hidden = false;
+}
+
+miniArtwork.addEventListener("click", openNowPlaying);
+miniTrack.addEventListener("click", openNowPlaying);
+
+// Close the full player
+closeNowPlaying.addEventListener("click", function () {
+    nowPlayingScreen.hidden = true;
+});
+
+// Update song information
+audio.addEventListener("loadedmetadata", function () {
+    if (currentSongIndex === -1) return;
+
+    fullTrackTitle.textContent = songs[currentSongIndex].name;
+    fullTrackArtist.textContent = "Savours Choir";
+
+    fullDuration.textContent = formatTime(audio.duration);
+});
+
+// Full screen play and pause
+fullPlayButton.addEventListener("click", function () {
+    if (audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+});
+
+// Keep both play buttons synchronized
+audio.addEventListener("play", function () {
+    fullPlayButton.textContent = "Ⅱ";
+});
+
+audio.addEventListener("pause", function () {
+    fullPlayButton.textContent = "▶";
+});
+
+// Previous and next controls
+fullPreviousButton.addEventListener("click", function () {
+    previousButton.click();
+});
+
+fullNextButton.addEventListener("click", function () {
+    nextButton.click();
+});
+
+// Synchronize the full screen progress bar
+audio.addEventListener("timeupdate", function () {
+    if (!audio.duration) return;
+
+    fullProgressBar.value =
+        (audio.currentTime / audio.duration) * 100;
+
+    fullCurrentTime.textContent = formatTime(audio.currentTime);
+});
+
+// Allow seeking from the full screen
+fullProgressBar.addEventListener("input", function () {
+    if (!audio.duration) return;
+
+    audio.currentTime =
+        (Number(this.value) / 100) * audio.duration;
+});
+
+// Favourite button
+let isFavourite = false;
+
+fullFavouriteButton.addEventListener("click", function () {
+    isFavourite = !isFavourite;
+
+    fullFavouriteButton.textContent = isFavourite ? "♥" : "♡";
+});
