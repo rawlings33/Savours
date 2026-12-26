@@ -9,7 +9,8 @@ const progressBar = document.getElementById("progress-bar");
 const volumeControl = document.getElementById("volume-control");
 
 const trackTitle = document.getElementById("track-title");
-const trackArtist = document.getElementById("track-artist");
+const artworkImage = document.getElementById("player-artwork-image");
+const artworkPlaceholder = document.getElementById("player-artwork-placeholder");
 const currentTimeDisplay = document.getElementById("current-time");
 const durationDisplay = document.getElementById("duration");
 const catalogue = document.getElementById("catalogue-list");
