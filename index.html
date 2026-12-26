@@ -232,6 +232,56 @@
     <audio id="audio-element"></audio>
 
 </section>
+  
+<!-- FULL SCREEN NOW PLAYING -->
+
+<section class="now-playing-screen" id="now-playing-screen" hidden>
+
+    <div class="now-playing-header">
+        <button id="close-now-playing" aria-label="Close player">
+            ↓
+        </button>
+        <span>NOW PLAYING</span>
+        <button aria-label="More options">•••</button>
+    </div>
+
+    <div class="now-playing-content">
+
+        <div class="now-playing-artwork">
+            <span>♫</span>
+        </div>
+
+        <div class="now-playing-details">
+            <div>
+                <h2 id="full-track-title">No song selected</h2>
+                <p id="full-track-artist">Savours Choir</p>
+            </div>
+
+            <button id="full-favourite-button" aria-label="Add to favourites">
+                ♡
+            </button>
+        </div>
+
+        <div class="now-playing-progress">
+            <input type="range" id="full-progress-bar"
+                min="0" max="100" value="0">
+
+            <div class="now-playing-times">
+                <span id="full-current-time">0:00</span>
+                <span id="full-duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="now-playing-controls">
+            <button id="full-previous-button">⏮</button>
+            <button id="full-play-button">▶</button>
+            <button id="full-next-button">⏭</button>
+        </div>
+
+    </div>
+
+</section>
+  
 
   <script src="js/theme.js"></script>
   <script src="js/player.js"></script>
