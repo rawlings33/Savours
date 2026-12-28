@@ -828,6 +828,8 @@ footer {
         grid-template-rows: auto auto;
         align-items: center;
         gap: 8px 12px;
+      background: red !important;
+outline: 5px solid blue !important;
     }
 
     .player-info {
