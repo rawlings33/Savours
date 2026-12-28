@@ -904,3 +904,6 @@ footer {
         display: none;
     }
 }
+.mini-player {
+    background: red !important;
+}
