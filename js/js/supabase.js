@@ -9,3 +9,4 @@ window.supabaseClient = window.supabase.createClient(
 );
 
 console.log("Savours connected to Supabase!");
+alert("Savours connected to Supabase successfully!");
